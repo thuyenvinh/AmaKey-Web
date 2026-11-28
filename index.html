@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AmaKey là bộ gõ tiếng Việt và tiếng Êđê, hỗ trợ Telex, VNI và chuyển văn bản TayNguyenKey Êđê VNI sang Unicode.">
+  <title>AmaKey · Bàn phím Việt</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #211b13; background: #fcfaf5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: #754911; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #754911; outline-offset: 5px; }
+    .khung { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+    header { border-bottom: 1px solid #e8dfcf; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; min-height: 4.5rem; }
+    nav a { color: inherit; text-decoration: none; }
+    .thuong-hieu { display: inline-flex; align-items: center; gap: .6rem; margin-inline-end: auto; font-weight: 760; }
+    .bieu-tuong { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .6rem; background: #211b13; color: #f4e4b9; }
+    .mo-dau { display: grid; grid-template-columns: 1fr .85fr; align-items: center; gap: clamp(1.5rem, 6vw, 5rem); padding-block: clamp(3rem, 10vw, 7rem); }
+    h1, h2 { margin: 0; line-height: 1.05; letter-spacing: -.045em; }
+    h1 { font-size: clamp(3rem, 8vw, 6.75rem); }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.6rem); }
+    p { margin: .75rem 0 0; line-height: 1.6; color: #554b3c; }
+    .mo-dau p { font-size: clamp(1.1rem, 2vw, 1.35rem); max-width: 35ch; }
+    .nut { display: inline-block; margin-block-start: 1.5rem; padding: .85rem 1.2rem; border-radius: .65rem; background: #f0d58e; color: #211b13; font-weight: 720; text-decoration: none; }
+    .nut:hover { background: #e9c976; }
+    .ban-phim { display: grid; gap: .65rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid #493d2c; border-radius: 1.5rem; background: #211b13; box-shadow: 0 20px 40px #493d2c25; }
+    .hang-phim { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+    .phim { display: grid; place-items: center; min-height: clamp(2.4rem, 6vw, 3.8rem); border-radius: .6rem; background: #3b3022; color: #fcf1d3; font-size: clamp(1.05rem, 3vw, 1.6rem); }
+    .phim-cach { grid-column: 2 / 5; background: #f0d58e; color: #211b13; font-weight: 700; }
+    .tinh-nang { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-block-end: 3rem; }
+    .tinh-nang article { border-top: 1px solid #d8c8a9; padding-block: 1.2rem; }
+    h3 { margin: 0; font-size: 1.1rem; }
+    .tai-ve { padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: 1.25rem; border: 1px solid #e8dfcf; background: #fff; scroll-margin-top: 1rem; }
+    footer { padding-block: 2.5rem; font-size: .9rem; color: #554b3c; }
+    @media (max-width: 45rem) {
+      .mo-dau, .tinh-nang { grid-template-columns: 1fr; }
+      .tinh-nang { gap: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="khung" aria-label="Điều hướng">
+      <a class="thuong-hieu" href="./"><span class="bieu-tuong" aria-hidden="true">A</span> AmaKey</a>
+      <a href="#tinh-nang">Tính năng</a>
+      <a href="#tai-ve">Tải AmaKey</a>
+    </nav>
+  </header>
+  <main class="khung">
+    <section class="mo-dau" aria-labelledby="tieu-de">
+      <div>
+        <h1 id="tieu-de">Bàn phím Việt</h1>
+        <p>Gõ tiếng Việt và tiếng Êđê với AmaKey. Chọn Telex hoặc VNI theo thói quen của bạn.</p>
+        <a class="nut" href="#tai-ve">Tải AmaKey</a>
+      </div>
+      <div class="ban-phim" aria-hidden="true">
+        <div class="hang-phim"><span class="phim">ă</span><span class="phim">â</span><span class="phim">đ</span><span class="phim">ê</span><span class="phim">ô</span></div>
+        <div class="hang-phim"><span class="phim">ơ</span><span class="phim">ư</span><span class="phim">ƀ</span><span class="phim">č</span><span class="phim">ñ</span></div>
+        <div class="hang-phim"><span class="phim phim-cach">AmaKey</span></div>
+      </div>
+    </section>
+    <section id="tinh-nang" class="tinh-nang" aria-label="Tính năng">
+      <article><h3>Telex và VNI</h3><p>Nhập tiếng Việt bằng hai kiểu gõ quen thuộc.</p></article>
+      <article><h3>Hỗ trợ tiếng Êđê</h3><p>Dùng hàng phím mở rộng để nhập tên riêng hoặc chọn Telex Êđê và VNI Êđê khi soạn văn bản thường xuyên.</p></article>
+      <article><h3>Chuyển sang Unicode</h3><p>Chuyển văn bản TayNguyenKey Êđê VNI để dễ lưu trữ, tìm kiếm và chia sẻ.</p></article>
+    </section>
+    <section id="tai-ve" class="tai-ve" aria-labelledby="tieu-de-tai">
+      <h2 id="tieu-de-tai">Tải AmaKey</h2>
+      <p id="trang-thai-tai" role="status">Bộ cài desktop sẽ xuất hiện tại đây khi được phát hành.</p>
+      <ul id="danh-sach-tai" hidden></ul>
+    </section>
+  </main>
+  <footer class="khung">© Công ty TNHH Giải pháp Công nghệ Đại Nguyên</footer>
+  <script>
+    const tenHeDieuHanh = { macos: 'macOS', windows: 'Windows', linux: 'Linux' };
+    const tenKienTruc = { aarch64: 'ARM64', x86_64: 'x64' };
+
+    async function hienThiBanPhatHanh() {
+      const phanHoi = await fetch('./cap-nhat/desktop.json');
+      if (!phanHoi.ok) throw new Error();
+      const danhMuc = await phanHoi.json();
+      if (danhMuc.phien_ban_dinh_dang !== 1 || !Array.isArray(danhMuc.cac_goi)) throw new Error();
+
+      const danhSach = document.getElementById('danh-sach-tai');
+      for (const goi of danhMuc.cac_goi) {
+        if (!Object.hasOwn(tenHeDieuHanh, goi.he_dieu_hanh) ||
+            !Object.hasOwn(tenKienTruc, goi.kien_truc) ||
+            !/^\d+\.\d+\.\d+$/.test(goi.phien_ban) ||
+            typeof goi.duong_dan !== 'string') continue;
+        const duongDan = URL.parse(goi.duong_dan);
+        if (!duongDan || duongDan.origin !== 'https://amakey.ap.vn' ||
+            !duongDan.pathname.startsWith('/tai-ve/')) continue;
+        const muc = document.createElement('li');
+        const lienKet = document.createElement('a');
+        const loaiGoi = goi.loai_goi === 'doc-lap' ? ' · Bản độc lập' : '';
+        lienKet.href = duongDan.href;
+        lienKet.textContent = `${tenHeDieuHanh[goi.he_dieu_hanh]} ${tenKienTruc[goi.kien_truc]}${loaiGoi} · ${goi.phien_ban}`;
+        muc.append(lienKet);
+        danhSach.append(muc);
+      }
+      if (danhSach.children.length) {
+        danhSach.hidden = false;
+        document.getElementById('trang-thai-tai').textContent = 'Chọn bộ cài dành cho máy của bạn.';
+      }
+    }
+
+    hienThiBanPhatHanh().catch(() => {
+      document.getElementById('trang-thai-tai').textContent = 'Chưa tải được danh mục phát hành. Vui lòng thử lại sau.';
+    });
+  </script>
+</body>
+</html>
