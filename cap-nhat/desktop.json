@@ -1,4 +1,19 @@
 {
   "phien_ban_dinh_dang": 1,
-  "cac_goi": []
+  "cac_goi": [
+    {
+      "he_dieu_hanh": "windows",
+      "kien_truc": "x86_64",
+      "loai_goi": "giao-dien",
+      "phien_ban": "0.1.0",
+      "duong_dan": "https://amakey.ap.vn/tai-ve/AmaKey-Windows-x86_64-0.1.0.zip"
+    },
+    {
+      "he_dieu_hanh": "linux",
+      "kien_truc": "x86_64",
+      "loai_goi": "giao-dien",
+      "phien_ban": "0.1.0",
+      "duong_dan": "https://amakey.ap.vn/tai-ve/AmaKey-Linux-x86_64-0.1.0.tar.gz"
+    }
+  ]
 }
