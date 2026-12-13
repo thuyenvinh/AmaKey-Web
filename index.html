@@ -65,11 +65,17 @@
         <div class="hang-phim"><span class="phim phim-cach">AmaKey</span></div>
       </div>
     </section>
-    <section id="tinh-nang" class="tinh-nang" aria-label="Tính năng">
-      <article><h3>Telex và VNI</h3><p>Nhập tiếng Việt bằng hai kiểu gõ quen thuộc.</p></article>
-      <article><h3>Hỗ trợ tiếng Êđê</h3><p>Dùng hàng phím mở rộng để nhập tên riêng hoặc chọn Telex Êđê và VNI Êđê khi soạn văn bản thường xuyên.</p></article>
-      <article><h3>Chuyển sang Unicode</h3><p>Chuyển văn bản TayNguyenKey Êđê VNI để dễ lưu trữ, tìm kiếm và chia sẻ.</p></article>
+    <section id="tinh-nang" class="tinh-nang" aria-label="Ngôn ngữ hỗ trợ">
+      <article><h3>Tiếng Việt</h3><p>Hai kiểu gõ Telex và VNI.</p></article>
+      <article><h3>Tiếng Êđê</h3><p>Telex Êđê, VNI Êđê; bàn phím di động có hàng phím mở rộng để nhập các chữ Êđê.</p></article>
+      <article><h3>Đang thử nghiệm</h3><p>Gia Rai, Ba Na, Mnông, Mông và Cơ Ho có kiểu gõ Telex thử nghiệm; các hồ sơ này chưa được người bản ngữ thẩm định.</p></article>
     </section>
+    <section class="tinh-nang" aria-label="Nền tảng">
+      <article><h3>Máy tính</h3><p>Ứng dụng desktop cho Windows, macOS và Linux.</p></article>
+      <article><h3>Điện thoại</h3><p>Bàn phím hệ thống cho Android và iOS.</p></article>
+      <article><h3>Trình duyệt</h3><p>AmaKey Web chạy trong trình duyệt; đây không phải bàn phím toàn hệ thống.</p></article>
+    </section>
+    <p>Các liên kết tải bên dưới chỉ hiện cho gói đã phát hành công khai.</p>
     <section id="tai-ve" class="tai-ve" aria-labelledby="tieu-de-tai">
       <h2 id="tieu-de-tai">Tải AmaKey</h2>
       <p id="trang-thai-tai" role="status">Bộ cài desktop sẽ xuất hiện tại đây khi được phát hành.</p>
@@ -82,7 +88,7 @@
     <p><a href="/chinh-sach-quyen-rieng-tu/">Chính sách quyền riêng tư</a> · <a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a> · <a href="/ho-tro/">Hỗ trợ</a></p>
   </footer>
   <script>
-    const tenHeDieuHanh = { macos: 'macOS', windows: 'Windows', linux: 'Linux' };
+    const tenHeDieuHanh = { android: 'Android', macos: 'macOS', windows: 'Windows', linux: 'Linux' };
     const tenKienTruc = { aarch64: 'ARM64', x86_64: 'x64' };
 
     async function hienThiBanPhatHanh() {
