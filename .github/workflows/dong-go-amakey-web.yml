@@ -4,10 +4,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '23 2 * * *'
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/dong-go-amakey-web.yml'
 
 permissions:
   contents: write
@@ -26,12 +22,23 @@ jobs:
           ref: main
           path: website
 
+      - name: Kiem tra token doc ma nguon
+        env:
+          AMAKEY_SOURCE_READ_TOKEN: ${{ secrets.AMAKEY_SOURCE_READ_TOKEN }}
+        run: |
+          if [ -z "$AMAKEY_SOURCE_READ_TOKEN" ]; then
+            echo "Can them secret AMAKEY_SOURCE_READ_TOKEN vao repository AmaKey-Web."
+            exit 1
+          fi
+
       - name: Checkout AmaKey source
         uses: actions/checkout@v4
         with:
           repository: thuyenvinh/AmaKey
           ref: main
+          token: ${{ secrets.AMAKEY_SOURCE_READ_TOKEN }}
           path: amakey
+          persist-credentials: false
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@1.98.1
