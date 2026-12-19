@@ -1,0 +1,77 @@
+name: Dong go va cap nhat AmaKey Web
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dong-go-amakey-web.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amakey-web-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout website repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: website
+
+      - name: Checkout AmaKey source
+        uses: actions/checkout@v4
+        with:
+          repository: thuyenvinh/AmaKey
+          ref: main
+          path: amakey
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@1.98.1
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: amakey/platforms/shared/desktop
+
+      - name: Install Dioxus CLI
+        run: cargo install dioxus-cli --version 0.7.10 --locked
+
+      - name: Build AmaKey Web
+        working-directory: amakey/platforms/shared/desktop
+        run: dx bundle --platform web --release --features web --out-dir "$RUNNER_TEMP/amakey-web-release"
+
+      - name: Replace deployed web application
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_dir="$RUNNER_TEMP/amakey-web-release/public"
+          target_dir="website/ung-dung"
+          test -f "$source_dir/index.html"
+          rm -rf "$target_dir"
+          mkdir -p "$target_dir"
+          cp -a "$source_dir/." "$target_dir/"
+          test -d "$target_dir/assets"
+          test -n "$(find "$target_dir/assets" -maxdepth 1 -type f)"
+
+      - name: Commit and publish to GitHub Pages
+        working-directory: website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ung-dung
+          if git diff --cached --quiet; then
+            echo "AmaKey Web da cap nhat, khong co thay doi de dang."
+            exit 0
+          fi
+          git commit -m "deploy: cap nhat AmaKey Web"
+          git push origin main
