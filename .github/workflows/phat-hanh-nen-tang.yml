@@ -129,13 +129,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Cài Android SDK và công cụ nền tảng
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - name: Cài Rust và Android NDK
         uses: dtolnay/rust-toolchain@1.98.1
         with:
           targets: aarch64-linux-android
       - name: Dựng APK thử nghiệm có chữ ký debug
         run: |
-          yes | sdkmanager --licenses
           sdkmanager "platforms;android-37" "ndk;30.0.16248370"
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/30.0.16248370"
           export ANDROID_SDK_ROOT="$ANDROID_HOME"
