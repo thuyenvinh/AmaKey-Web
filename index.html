@@ -3,126 +3,163 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AmaKey là bộ gõ tiếng Việt và tiếng Êđê, hỗ trợ Telex, VNI và chuyển văn bản TayNguyenKey Êđê VNI sang Unicode.">
-  <title>AmaKey · Bàn phím Việt</title>
-  <style>
-    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #211b13; background: #fcfaf5; }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    a { color: #754911; text-underline-offset: .2em; }
-    a:focus-visible { outline: 2px solid #754911; outline-offset: 5px; }
-    .khung { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
-    header { border-bottom: 1px solid #e8dfcf; }
-    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; min-height: 4.5rem; }
-    nav a { color: inherit; text-decoration: none; }
-    .thuong-hieu { display: inline-flex; align-items: center; gap: .6rem; margin-inline-end: auto; font-weight: 760; }
-    .bieu-tuong { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .6rem; background: #211b13; color: #f4e4b9; }
-    .mo-dau { display: grid; grid-template-columns: 1fr .85fr; align-items: center; gap: clamp(1.5rem, 6vw, 5rem); padding-block: clamp(3rem, 10vw, 7rem); }
-    h1, h2 { margin: 0; line-height: 1.05; letter-spacing: -.045em; }
-    h1 { font-size: clamp(3rem, 8vw, 6.75rem); }
-    h2 { font-size: clamp(1.75rem, 4vw, 2.6rem); }
-    p { margin: .75rem 0 0; line-height: 1.6; color: #554b3c; }
-    .mo-dau p { font-size: clamp(1.1rem, 2vw, 1.35rem); max-width: 35ch; }
-    .nut { display: inline-block; margin-block-start: 1.5rem; padding: .85rem 1.2rem; border-radius: .65rem; background: #f0d58e; color: #211b13; font-weight: 720; text-decoration: none; }
-    .nut:hover { background: #e9c976; }
-    .ban-phim { display: grid; gap: .65rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid #493d2c; border-radius: 1.5rem; background: #211b13; box-shadow: 0 20px 40px #493d2c25; }
-    .hang-phim { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
-    .phim { display: grid; place-items: center; min-height: clamp(2.4rem, 6vw, 3.8rem); border-radius: .6rem; background: #3b3022; color: #fcf1d3; font-size: clamp(1.05rem, 3vw, 1.6rem); }
-    .phim-cach { grid-column: 2 / 5; background: #f0d58e; color: #211b13; font-weight: 700; }
-    .tinh-nang { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-block-end: 3rem; }
-    .tinh-nang article { border-top: 1px solid #d8c8a9; padding-block: 1.2rem; }
-    h3 { margin: 0; font-size: 1.1rem; }
-    .tai-ve { padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: 1.25rem; border: 1px solid #e8dfcf; background: #fff; scroll-margin-top: 1rem; }
-    footer { padding-block: 2.5rem; font-size: .9rem; color: #554b3c; }
-    @media (max-width: 45rem) {
-      .mo-dau, .tinh-nang { grid-template-columns: 1fr; }
-      .tinh-nang { gap: 0; }
-    }
-  </style>
+  <meta name="theme-color" content="#eef2e9">
+  <meta name="description" content="AmaKey hỗ trợ gõ tiếng Việt và mở rộng Telex, VNI cho tiếng Êđê trên ứng dụng máy tính và điện thoại. Ba Na cùng các hồ sơ ngôn ngữ khác đang thử nghiệm.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="AmaKey">
+  <meta property="og:title" content="AmaKey — Gõ theo tiếng nói của bạn">
+  <meta property="og:description" content="Gõ tiếng Việt và Êđê trên các ứng dụng AmaKey dành cho máy tính, điện thoại. Ba Na cùng một số hồ sơ khác đang thử nghiệm.">
+  <meta property="og:url" content="https://amakey.ap.vn/">
+  <link rel="canonical" href="https://amakey.ap.vn/">
+  <link rel="icon" href="/assets/amakey-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <title>AmaKey — Gõ theo tiếng nói của bạn</title>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"AmaKey","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS, Web","url":"https://amakey.ap.vn/","description":"AmaKey hỗ trợ tiếng Việt và mở rộng Telex, VNI cho tiếng Êđê trên các ứng dụng máy tính và điện thoại. Ba Na cùng các hồ sơ ngôn ngữ khác đang thử nghiệm."}
+  </script>
 </head>
 <body>
-  <header>
-    <nav class="khung" aria-label="Điều hướng">
-      <a class="thuong-hieu" href="./"><span class="bieu-tuong" aria-hidden="true">A</span> AmaKey</a>
-      <a href="#tinh-nang">Tính năng</a>
-      <a href="#tai-ve">Tải AmaKey</a>
-      <a href="/chinh-sach-quyen-rieng-tu/">Quyền riêng tư</a>
-      <a href="/dieu-khoan-su-dung/">Điều khoản</a>
-      <a href="/ho-tro/">Hỗ trợ</a>
+  <a class="bo-qua" href="#noi-dung">Bỏ qua đến nội dung chính</a>
+  <header class="dau-trang">
+    <nav class="thanh-dieu-huong khung" aria-label="Điều hướng chính">
+      <a class="thuong-hieu" href="/" aria-label="AmaKey — Trang chủ"><span class="dau-hieu" aria-hidden="true">A</span><span>AmaKey</span></a>
+      <div class="lien-ket-dieu-huong">
+        <a href="#ngon-ngu">Ngôn ngữ</a>
+        <a href="#nen-tang">Nền tảng</a>
+        <a href="/ho-tro/">Hướng dẫn</a>
+      </div>
+      <a class="nut nut-nho nut-xanh" href="#tai-ve">Tải AmaKey <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
-  <main class="khung">
-    <section class="mo-dau" aria-labelledby="tieu-de">
-      <div>
-        <h1 id="tieu-de">Bàn phím Việt</h1>
-        <p>Gõ tiếng Việt và tiếng Êđê với AmaKey. Chọn Telex hoặc VNI theo thói quen của bạn.</p>
-        <a class="nut" href="/ung-dung/">Dùng AmaKey trên Web</a>
-        <a class="nut" href="#tai-ve">Tải AmaKey</a>
+
+  <main id="noi-dung">
+    <section class="mo-dau khung" aria-labelledby="tieu-de-chinh">
+      <div class="mo-dau-noi-dung">
+        <p class="nhan-dau"><span class="dau-cham" aria-hidden="true"></span>Bộ gõ đa ngôn ngữ · Đang phát triển</p>
+        <h1 id="tieu-de-chinh">Gõ theo<br><em>tiếng nói</em><br>của bạn.</h1>
+        <p class="mo-ta-chinh">AmaKey bắt đầu từ thói quen gõ tiếng Việt, mở rộng Telex và VNI cho Êđê, đồng thời thử nghiệm hồ sơ gõ cho Ba Na cùng các ngôn ngữ khác.</p>
+        <div class="nhom-nut">
+          <a class="nut nut-xanh" href="/ung-dung/">Thử AmaKey Web <span aria-hidden="true">↗</span></a>
+          <a class="nut nut-vien" href="#tai-ve">Chọn phiên bản <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="ghi-chu-mo-dau">Một lõi gõ chung, nhiều cách viết và nền tảng.</p>
       </div>
-      <div class="ban-phim" aria-hidden="true">
-        <div class="hang-phim"><span class="phim">ă</span><span class="phim">â</span><span class="phim">đ</span><span class="phim">ê</span><span class="phim">ô</span></div>
-        <div class="hang-phim"><span class="phim">ơ</span><span class="phim">ư</span><span class="phim">ƀ</span><span class="phim">č</span><span class="phim">ñ</span></div>
-        <div class="hang-phim"><span class="phim phim-cach">AmaKey</span></div>
+      <div class="minh-hoa-ban-phim" aria-label="Minh họa bàn phím AmaKey với ký tự tiếng Việt và Êđê">
+        <div class="the-ban-phim">
+          <div class="thanh-ban-phim"><span class="nhan-ban-phim">AmaKey · Telex Êđê</span><span class="den-trang-thai" aria-hidden="true"></span></div>
+          <div class="cac-phim hang-phim-tren" aria-hidden="true"><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span></div>
+          <div class="cac-phim hang-phim-giua" aria-hidden="true"><span>ă</span><span>â</span><span>đ</span><span>ê</span><span>ơ</span><span>ư</span></div>
+          <div class="cac-phim hang-phim-duoi" aria-hidden="true"><span>ƀ</span><span>č</span><span>ñ</span><span>ă̆</span><span>ơ̆</span><span>⌫</span></div>
+          <div class="hang-cuoi" aria-hidden="true"><span class="phim-doi">123</span><span class="phim-cach">AmaKey</span><span class="phim-gui">↵</span></div>
+          <div class="doan-go"><span class="doan-go-nhan">Đang gõ</span><span>êngiă <b>▍</b></span></div>
+        </div>
+        <div class="nhan-noi nhan-noi-viet">Tiếng Việt<br><small>Telex · VNI</small></div>
+        <div class="nhan-noi nhan-noi-ede">Êđê<br><small>Telex mở rộng · VNI</small></div>
+        <div class="nen-hinh-tron" aria-hidden="true"></div>
       </div>
     </section>
-    <section id="tinh-nang" class="tinh-nang" aria-label="Ngôn ngữ hỗ trợ">
-      <article><h3>Tiếng Việt</h3><p>Hai kiểu gõ Telex và VNI.</p></article>
-      <article><h3>Tiếng Êđê</h3><p>Telex Êđê, VNI Êđê; bàn phím di động có hàng phím mở rộng để nhập các chữ Êđê.</p></article>
-      <article><h3>Đang thử nghiệm</h3><p>Gia Rai, Ba Na, Mnông, Mông và Cơ Ho có kiểu gõ Telex thử nghiệm; các hồ sơ này chưa được người bản ngữ thẩm định.</p></article>
+
+    <section class="dai-nen-tang" id="nen-tang" aria-label="AmaKey có các phiên bản cho nhiều nền tảng">
+      <div class="khung dai-nen-tang-ben-trong">
+        <span>PHIÊN BẢN THEO NỀN TẢNG</span>
+        <div><b>Windows</b><i></i><b>macOS</b><i></i><b>Linux</b><i></i><b>Android</b><i></i><b>iOS</b><i></i><b>Web</b></div>
+        <a href="/ho-tro/">Xem hướng dẫn cài đặt <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
-    <section class="tinh-nang" aria-label="Nền tảng">
-      <article><h3>Máy tính</h3><p>Ứng dụng desktop cho Windows, macOS và Linux.</p></article>
-      <article><h3>Điện thoại</h3><p>Bàn phím hệ thống cho Android và iOS.</p></article>
-      <article><h3>Trình duyệt</h3><p>AmaKey Web chạy trong trình duyệt; đây không phải bàn phím toàn hệ thống.</p></article>
+
+    <section class="khoi ngon-ngu khung" id="ngon-ngu" aria-labelledby="tieu-de-ngon-ngu">
+      <div class="dau-khoi">
+        <div><h2 id="tieu-de-ngon-ngu">Mỗi ngôn ngữ,<br>một cách gõ phù hợp.</h2></div>
+        <p>Giữ cách gõ quen thuộc khi có thể. Bổ sung quy tắc, ký tự và bố cục cần thiết cho từng hệ chữ. Mức hỗ trợ được công bố theo từng nền tảng.</p>
+      </div>
+      <div class="bang-ngon-ngu">
+        <article class="hang-ngon-ngu ngon-ngu-chinh">
+          <div class="ma-ngon-ngu">VI</div><div><h3>Tiếng Việt</h3><p>Telex và VNI, theo quy tắc gõ quen thuộc.</p></div><div class="nhan-trang-thai"><span class="dau-tron-trang-thai da-co"></span>Đã có</div>
+        </article>
+        <article class="hang-ngon-ngu ngon-ngu-ede">
+          <div class="ma-ngon-ngu">ÊĐ</div><div><h3>Tiếng Êđê</h3><p>Telex Êđê, VNI Êđê và hàng phím mở rộng trên ứng dụng máy tính, điện thoại.</p></div><div class="nhan-trang-thai"><span class="dau-tron-trang-thai da-co"></span>Ứng dụng native</div>
+        </article>
+        <article class="hang-ngon-ngu ngon-ngu-thu">
+          <div class="ma-ngon-ngu">BN</div><div><h3>Ba Na và các ngôn ngữ khác</h3><p>Có hồ sơ gõ thử nghiệm; cần tiếp tục hoàn thiện và được người bản ngữ thẩm định.</p></div><div class="nhan-trang-thai"><span class="dau-tron-trang-thai dang-lam"></span>Thử nghiệm</div>
+        </article>
+        <p class="ghi-chu-ngon-ngu">Tiếng Việt có trong AmaKey Web và các ứng dụng native. Telex/VNI Êđê có trong ứng dụng desktop và mobile; AmaKey Web hiện chưa hỗ trợ gõ Êđê. Gia Rai, Ba Na, Mnông, Mông và Cơ Ho là hồ sơ thử nghiệm; mức sẵn sàng và kiểm thử khác nhau theo nền tảng.</p>
+      </div>
     </section>
-    <p>Các liên kết tải bên dưới trỏ tới gói đã được GitHub Actions dựng.</p>
-    <section id="tai-ve" class="tai-ve" aria-labelledby="tieu-de-tai">
-      <h2 id="tieu-de-tai">Tải AmaKey</h2>
-      <p id="trang-thai-tai" role="status">Bộ cài desktop sẽ xuất hiện tại đây khi được phát hành.</p>
-      <p>Bản Windows x64 chưa ký Authenticode nên có thể hiện cảnh báo SmartScreen. Bản macOS ký tạm, có thể cần cho phép mở trong Cài đặt hệ thống. Bản Linux x86_64 dùng IBus; xem README trong gói để cài engine. APK Android hiện là bản thử ký debug; gỡ bản thử cũ trước khi cài lại và không dùng để cập nhật từ Google Play.</p>
-      <ul id="danh-sach-tai" hidden></ul>
+
+    <section class="khoi cach-hoat-dong" aria-labelledby="tieu-de-cach-go">
+      <div class="khung cach-hoat-dong-ben-trong">
+        <div class="cach-hoat-dong-mo-dau"><h2 id="tieu-de-cach-go">Quen tay với tiếng Việt.<br>Mở rộng cho tiếng Êđê.</h2><p>Telex Êđê và VNI Êđê được mở rộng từ hai kiểu gõ quen thuộc, giúp người đã biết gõ tiếng Việt bắt đầu dễ dàng hơn.</p><a href="/ho-tro/">Xem hướng dẫn gõ <span aria-hidden="true">↗</span></a></div>
+        <div class="vi-du-go" aria-label="Ví dụ Telex Êđê: gõ engiaex thành êngiă">
+          <div class="vi-du-dau"><span>VÍ DỤ TELEX ÊĐÊ</span></div>
+          <div class="vi-du-hang"><span>Gõ</span><code>engiaex</code></div>
+          <div class="mui-ten-vi-du" aria-hidden="true">↓</div>
+          <div class="vi-du-hang ket-qua-vi-du"><span>Nhận được</span><strong>êngiă</strong></div>
+          <p>Chữ Êđê có dấu được tạo ngay trong lúc gõ.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="khoi tai-ve-khoi khung" id="tai-ve" aria-labelledby="tieu-de-tai">
+      <div class="dau-khoi dau-khoi-tai">
+        <div><h2 id="tieu-de-tai">Chọn AmaKey<br>cho thiết bị của bạn.</h2></div>
+        <p id="trang-thai-tai" role="status" aria-live="polite">Đang tải danh sách phiên bản…</p>
+      </div>
+      <ul id="danh-sach-tai" class="danh-sach-tai" hidden></ul>
+      <p class="ghi-chu-phat-hanh">Windows x64 chưa ký Authenticode. macOS dùng chữ ký tạm. Android hiện có APK thử nghiệm ký debug; gỡ bản thử trước khi cài bản từ lần build khác. APK này không cập nhật đè bản Google Play.</p>
+      <div class="khong-thay-may"><span>Chưa thấy thiết bị của bạn?</span><a href="/ho-tro/">Mở hướng dẫn cài đặt <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="loi-moi" aria-labelledby="tieu-de-loi-moi">
+      <div class="khung loi-moi-ben-trong"><div><h2 id="tieu-de-loi-moi">Ngôn ngữ của bạn<br>nên có mặt trên bàn phím.</h2></div><div><p>AmaKey đang mở rộng hỗ trợ các ngôn ngữ dân tộc thiểu số. Chia sẻ cách viết, góp ý quy tắc gõ hoặc báo lỗi để chúng tôi phát triển đúng hơn.</p><a class="nut nut-vang" href="mailto:thuyenvinh@gmail.com?subject=G%C3%B3p%20%C3%BD%20ng%C3%B4n%20ng%E1%BB%AF%20cho%20AmaKey">Góp ý cho AmaKey <span aria-hidden="true">↗</span></a></div></div>
     </section>
   </main>
-  <footer class="khung">
-    <p>© 2026 Thuyên Nguyên · <a href="mailto:thuyenvinh@gmail.com">thuyenvinh@gmail.com</a> · <a href="https://amakey.ap.vn">amakey.ap.vn</a></p>
-    <p><a href="/chinh-sach-quyen-rieng-tu/">Chính sách quyền riêng tư</a> · <a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a> · <a href="/ho-tro/">Hỗ trợ</a></p>
+
+  <footer class="chan-trang">
+    <div class="khung chan-trang-chinh"><div><a class="thuong-hieu thuong-hieu-chan" href="/"><span class="dau-hieu" aria-hidden="true">A</span><span>AmaKey</span></a><p>Bàn phím Việt, mở rộng cho nhiều ngôn ngữ.</p></div><div class="chan-trang-lien-ket"><a href="/ung-dung/">Dùng trên Web</a><a href="/ho-tro/">Hỗ trợ</a><a href="/chinh-sach-quyen-rieng-tu/">Quyền riêng tư</a><a href="/dieu-khoan-su-dung/">Điều khoản</a></div><a class="email-chan" href="mailto:thuyenvinh@gmail.com">thuyenvinh@gmail.com</a></div>
+    <div class="khung chan-trang-cuoi"><span>© 2026 Thuyên Nguyên</span><a href="https://amakey.ap.vn">amakey.ap.vn</a><a href="#noi-dung">Lên đầu trang ↑</a></div>
   </footer>
+
   <script>
     const tenHeDieuHanh = { android: 'Android', macos: 'macOS', windows: 'Windows', linux: 'Linux' };
     const tenKienTruc = { aarch64: 'ARM64', x86_64: 'x64' };
-
     async function hienThiBanPhatHanh() {
-      const phanHoi = await fetch('./cap-nhat/desktop.json');
-      if (!phanHoi.ok) throw new Error();
-      const danhMuc = await phanHoi.json();
-      if (danhMuc.phien_ban_dinh_dang !== 1 || !Array.isArray(danhMuc.cac_goi)) throw new Error();
-
-      const danhSach = document.getElementById('danh-sach-tai');
-      for (const goi of danhMuc.cac_goi) {
-        if (!Object.hasOwn(tenHeDieuHanh, goi.he_dieu_hanh) ||
-            !Object.hasOwn(tenKienTruc, goi.kien_truc) ||
-            !/^\d+\.\d+\.\d+$/.test(goi.phien_ban) ||
-            typeof goi.duong_dan !== 'string') continue;
-        const duongDan = URL.parse(goi.duong_dan);
-        if (!duongDan || duongDan.origin !== 'https://amakey.ap.vn' ||
-            !duongDan.pathname.startsWith('/tai-ve/')) continue;
-        const muc = document.createElement('li');
-        const lienKet = document.createElement('a');
-        const loaiGoi = goi.loai_goi === 'doc-lap' ? ' · Bản độc lập' : goi.loai_goi === 'thu-nghiem' ? ' · Bản thử nghiệm' : '';
-        lienKet.href = duongDan.href;
-        lienKet.textContent = `${tenHeDieuHanh[goi.he_dieu_hanh]} ${tenKienTruc[goi.kien_truc]}${loaiGoi} · ${goi.phien_ban}`;
-        muc.append(lienKet);
-        danhSach.append(muc);
-      }
-      if (danhSach.children.length) {
+      const trangThai = document.getElementById('trang-thai-tai');
+      try {
+        const phanHoi = await fetch('/cap-nhat/desktop.json', { cache: 'no-cache' });
+        if (!phanHoi.ok) throw new Error('Không tải được danh mục phát hành.');
+        const danhMuc = await phanHoi.json();
+        if (danhMuc.phien_ban_dinh_dang !== 1 || !Array.isArray(danhMuc.cac_goi)) throw new Error('Danh mục phát hành không đúng định dạng.');
+        const danhSach = document.getElementById('danh-sach-tai');
+        for (const goi of danhMuc.cac_goi) {
+          if (!Object.hasOwn(tenHeDieuHanh, goi.he_dieu_hanh) || !Object.hasOwn(tenKienTruc, goi.kien_truc) || !/^\d+\.\d+\.\d+$/.test(goi.phien_ban) || typeof goi.duong_dan !== 'string') continue;
+          const duongDan = new URL(goi.duong_dan);
+          if (duongDan.origin !== 'https://amakey.ap.vn' || !duongDan.pathname.startsWith('/tai-ve/')) continue;
+          const muc = document.createElement('li');
+          const lienKet = document.createElement('a');
+          const loaiGoi = goi.loai_goi === 'doc-lap' ? 'Bản độc lập' : goi.loai_goi === 'thu-nghiem' ? 'Bản thử nghiệm' : 'Bản cài';
+          lienKet.href = duongDan.href;
+          lienKet.className = 'nut-tai';
+          lienKet.setAttribute('aria-label', `Tải AmaKey ${tenHeDieuHanh[goi.he_dieu_hanh]} ${tenKienTruc[goi.kien_truc]}, ${loaiGoi}, phiên bản ${goi.phien_ban}`);
+          lienKet.innerHTML = `<span class="nut-tai-he-dieu-hanh">${tenHeDieuHanh[goi.he_dieu_hanh]} <small>${tenKienTruc[goi.kien_truc]}</small></span><span class="nut-tai-chi-tiet">${loaiGoi} · ${goi.phien_ban}</span><span class="nut-tai-mui-ten" aria-hidden="true">↓</span>`;
+          muc.append(lienKet);
+          danhSach.append(muc);
+        }
+        if (!danhSach.children.length) throw new Error('Chưa có gói tải cho các nền tảng này.');
         danhSach.hidden = false;
-        document.getElementById('trang-thai-tai').textContent = 'Chọn bộ cài dành cho máy của bạn.';
+        trangThai.textContent = 'Chọn bản phù hợp với thiết bị của bạn.';
+      } catch (loi) {
+        trangThai.textContent = `${loi.message} Thử tải lại hoặc xem hướng dẫn hỗ trợ.`;
+        document.querySelector('.nut-thu-lai')?.remove();
+        const thuLai = document.createElement('button');
+        thuLai.className = 'nut-thu-lai';
+        thuLai.type = 'button';
+        thuLai.textContent = 'Tải lại danh sách';
+        thuLai.addEventListener('click', () => { document.getElementById('danh-sach-tai').replaceChildren(); hienThiBanPhatHanh(); });
+        trangThai.after(thuLai);
       }
     }
-
-    hienThiBanPhatHanh().catch(() => {
-      document.getElementById('trang-thai-tai').textContent = 'Chưa tải được danh mục phát hành. Vui lòng thử lại sau.';
-    });
+    hienThiBanPhatHanh();
   </script>
 </body>
 </html>
