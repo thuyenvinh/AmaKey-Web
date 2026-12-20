@@ -105,7 +105,7 @@ jobs:
           dir="$RUNNER_TEMP/AmaKey-Linux-x86_64-$version"
           mkdir -p "$dir"
           install -m 755 target/release/amakey "$dir/amakey"
-          install -m 755 platforms/linux/target/release/amakey-ibus "$dir/amakey-ibus"
+          install -m 755 target/release/amakey-ibus "$dir/amakey-ibus"
           install -m 644 platforms/linux/amakey.xml "$dir/amakey.xml"
           install -m 644 platforms/linux/README.md "$dir/README.md"
           install -m 644 docs/hinh-anh/bieu-tuong/trang/bieu-tuong-amakey-trang.png "$dir/bieu-tuong-amakey.png"
