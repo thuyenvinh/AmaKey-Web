@@ -1,0 +1,209 @@
+name: Phát hành AmaKey đa nền tảng
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 3 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amakey-web-pages
+  cancel-in-progress: false
+
+jobs:
+  build-macos:
+    name: macOS arm64
+    runs-on: macos-15
+    steps:
+      - name: Kiểm tra token đọc mã nguồn
+        env:
+          AMAKEY_SOURCE_READ_TOKEN: ${{ secrets.AMAKEY_SOURCE_READ_TOKEN }}
+        run: test -n "$AMAKEY_SOURCE_READ_TOKEN"
+      - name: Lấy mã nguồn AmaKey
+        uses: actions/checkout@v4
+        with:
+          repository: thuyenvinh/AmaKey
+          ref: main
+          token: ${{ secrets.AMAKEY_SOURCE_READ_TOKEN }}
+          persist-credentials: false
+      - name: Cài Rust
+        uses: dtolnay/rust-toolchain@1.98.1
+        with:
+          targets: aarch64-apple-darwin
+      - name: Đóng gói AmaKey
+        run: |
+          bash platforms/macos/scripts/dong-goi-doc-lap.sh arm64
+          version=$(sed -n 's/^version = "\([^"]*\)"/\1/p' platforms/shared/desktop/Cargo.toml | head -n 1)
+          ditto -c -k --keepParent artifacts/macos/arm64/doc-lap/AmaKey.app "$RUNNER_TEMP/AmaKey-macOS-arm64-$version.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-macos-arm64
+          path: ${{ runner.temp }}/AmaKey-macOS-arm64-*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  build-windows:
+    name: Windows x86_64
+    runs-on: windows-latest
+    steps:
+      - name: Lấy mã nguồn AmaKey
+        uses: actions/checkout@v4
+        with:
+          repository: thuyenvinh/AmaKey
+          ref: main
+          token: ${{ secrets.AMAKEY_SOURCE_READ_TOKEN }}
+          persist-credentials: false
+      - name: Cài Rust
+        uses: dtolnay/rust-toolchain@1.98.1
+      - name: Dựng và đóng gói
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          cargo build --locked --release --features desktop --manifest-path platforms/shared/desktop/Cargo.toml
+          $version = (Select-String -Path platforms/shared/desktop/Cargo.toml -Pattern '^version = "([^"]+)"').Matches[0].Groups[1].Value
+          $dir = Join-Path $env:RUNNER_TEMP "AmaKey-Windows-x86_64-$version"
+          New-Item -ItemType Directory -Path $dir -Force | Out-Null
+          Copy-Item target/release/amakey.exe $dir
+          Copy-Item platforms/windows/README.md (Join-Path $dir README.md)
+          Compress-Archive -Path (Join-Path $dir '*') -DestinationPath "$env:RUNNER_TEMP/AmaKey-Windows-x86_64-$version.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-windows-x86_64
+          path: ${{ runner.temp }}/AmaKey-Windows-x86_64-*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  build-linux:
+    name: Linux x86_64
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Lấy mã nguồn AmaKey
+        uses: actions/checkout@v4
+        with:
+          repository: thuyenvinh/AmaKey
+          ref: main
+          token: ${{ secrets.AMAKEY_SOURCE_READ_TOKEN }}
+          persist-credentials: false
+      - name: Cài thư viện dựng
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential pkg-config libglib2.0-dev libibus-1.0-dev libgtk-3-dev libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev
+      - name: Cài Rust
+        uses: dtolnay/rust-toolchain@1.98.1
+      - name: Dựng và đóng gói
+        run: |
+          set -euo pipefail
+          cargo build --locked --release --features desktop --manifest-path platforms/shared/desktop/Cargo.toml
+          cargo build --locked --release --manifest-path platforms/linux/Cargo.toml
+          version=$(sed -n 's/^version = "\([^"]*\)"/\1/p' platforms/shared/desktop/Cargo.toml | head -n 1)
+          dir="$RUNNER_TEMP/AmaKey-Linux-x86_64-$version"
+          mkdir -p "$dir"
+          install -m 755 target/release/amakey "$dir/amakey"
+          install -m 755 platforms/linux/target/release/amakey-ibus "$dir/amakey-ibus"
+          install -m 644 platforms/linux/amakey.xml "$dir/amakey.xml"
+          install -m 644 platforms/linux/README.md "$dir/README.md"
+          install -m 644 docs/hinh-anh/bieu-tuong/trang/bieu-tuong-amakey-trang.png "$dir/bieu-tuong-amakey.png"
+          tar -czf "$RUNNER_TEMP/AmaKey-Linux-x86_64-$version.tar.gz" -C "$RUNNER_TEMP" "AmaKey-Linux-x86_64-$version"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-linux-x86_64
+          path: ${{ runner.temp }}/AmaKey-Linux-x86_64-*.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+
+  build-android-preview:
+    name: Android APK thử nghiệm
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Lấy mã nguồn AmaKey
+        uses: actions/checkout@v4
+        with:
+          repository: thuyenvinh/AmaKey
+          ref: main
+          token: ${{ secrets.AMAKEY_SOURCE_READ_TOKEN }}
+          persist-credentials: false
+      - name: Cài Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Cài Android SDK và NDK
+        uses: android-actions/setup-android@v3
+      - name: Cài Rust và Android NDK
+        uses: dtolnay/rust-toolchain@1.98.1
+        with:
+          targets: aarch64-linux-android
+      - name: Dựng APK thử nghiệm có chữ ký debug
+        run: |
+          sdkmanager "platforms;android-37" "ndk;30.0.16248370"
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/30.0.16248370"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          cd platforms/android
+          ./gradlew --no-daemon assembleDebug
+          version=$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)"/\1/p' build.gradle.kts | head -n 1)
+          cp build/outputs/apk/debug/AmaKey-debug.apk "$RUNNER_TEMP/AmaKey-Android-arm64-$version-preview.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-android-arm64-preview
+          path: ${{ runner.temp }}/AmaKey-Android-arm64-*-preview.apk
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    name: Đưa gói desktop lên AmaKey-Web
+    needs: [build-macos, build-windows, build-linux, build-android-preview]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lấy website
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: website
+      - name: Tải gói build
+        uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/amakey-release
+          pattern: release-*
+          merge-multiple: true
+      - name: Cập nhật tệp tải và manifest
+        working-directory: website
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(find "$RUNNER_TEMP/amakey-release" -maxdepth 1 -type f -name 'AmaKey-Windows-x86_64-*.zip' -print -quit | sed -E 's/.*-([0-9][^-]*)\.zip/\1/')
+          test -n "$version"
+          mkdir -p tai-ve
+          cp "$RUNNER_TEMP/amakey-release/AmaKey-macOS-arm64-$version.zip" "tai-ve/AmaKey-macOS-arm64-$version.zip"
+          cp "$RUNNER_TEMP/amakey-release/AmaKey-Windows-x86_64-$version.zip" "tai-ve/AmaKey-Windows-x86_64-$version.zip"
+          cp "$RUNNER_TEMP/amakey-release/AmaKey-Linux-x86_64-$version.tar.gz" "tai-ve/AmaKey-Linux-x86_64-$version.tar.gz"
+          cp "$RUNNER_TEMP/amakey-release/AmaKey-Android-arm64-$version-preview.apk" "tai-ve/AmaKey-Android-arm64-$version-preview.apk"
+          cat > cap-nhat/desktop.json <<EOF
+          {
+            "phien_ban_dinh_dang": 1,
+            "cac_goi": [
+              {"he_dieu_hanh":"macos","kien_truc":"aarch64","loai_goi":"doc-lap","phien_ban":"$version","duong_dan":"https://amakey.ap.vn/tai-ve/AmaKey-macOS-arm64-$version.zip"},
+              {"he_dieu_hanh":"windows","kien_truc":"x86_64","loai_goi":"giao-dien","phien_ban":"$version","duong_dan":"https://amakey.ap.vn/tai-ve/AmaKey-Windows-x86_64-$version.zip"},
+              {"he_dieu_hanh":"linux","kien_truc":"x86_64","loai_goi":"giao-dien","phien_ban":"$version","duong_dan":"https://amakey.ap.vn/tai-ve/AmaKey-Linux-x86_64-$version.tar.gz"},
+              {"he_dieu_hanh":"android","kien_truc":"aarch64","loai_goi":"thu-nghiem","phien_ban":"$version","duong_dan":"https://amakey.ap.vn/tai-ve/AmaKey-Android-arm64-$version-preview.apk"}
+            ]
+          }
+          EOF
+          cat > tai-ve/android-thu-nghiem.md <<'EOF'
+          AmaKey Android APK thử nghiệm
+          =============================
+
+          APK thử nghiệm được ký bằng khóa debug của GitHub Actions. Nếu cài bản này,
+          cần gỡ bản thử cũ trước khi cài APK từ lần chạy khác. Bản này không dùng để
+          cập nhật ứng dụng cài từ Google Play và chưa phải gói phát hành ổn định.
+          EOF
+          git add tai-ve cap-nhat/desktop.json
+          if git diff --cached --quiet; then
+            echo 'Các gói đã được cập nhật.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "release: cap nhat goi desktop $version"
+          git push origin main

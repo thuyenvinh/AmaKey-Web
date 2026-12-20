@@ -75,11 +75,11 @@
       <article><h3>Điện thoại</h3><p>Bàn phím hệ thống cho Android và iOS.</p></article>
       <article><h3>Trình duyệt</h3><p>AmaKey Web chạy trong trình duyệt; đây không phải bàn phím toàn hệ thống.</p></article>
     </section>
-    <p>Các liên kết tải bên dưới chỉ hiện cho gói đã phát hành công khai.</p>
+    <p>Các liên kết tải bên dưới trỏ tới gói đã được GitHub Actions dựng.</p>
     <section id="tai-ve" class="tai-ve" aria-labelledby="tieu-de-tai">
       <h2 id="tieu-de-tai">Tải AmaKey</h2>
       <p id="trang-thai-tai" role="status">Bộ cài desktop sẽ xuất hiện tại đây khi được phát hành.</p>
-      <p>Bản Windows x64 chưa ký Authenticode nên có thể hiện cảnh báo SmartScreen. Bản Linux x86_64 dùng IBus; xem README trong gói để cài engine.</p>
+      <p>Bản Windows x64 chưa ký Authenticode nên có thể hiện cảnh báo SmartScreen. Bản macOS ký tạm, có thể cần cho phép mở trong Cài đặt hệ thống. Bản Linux x86_64 dùng IBus; xem README trong gói để cài engine. APK Android hiện là bản thử ký debug; gỡ bản thử cũ trước khi cài lại và không dùng để cập nhật từ Google Play.</p>
       <ul id="danh-sach-tai" hidden></ul>
     </section>
   </main>
@@ -108,7 +108,7 @@
             !duongDan.pathname.startsWith('/tai-ve/')) continue;
         const muc = document.createElement('li');
         const lienKet = document.createElement('a');
-        const loaiGoi = goi.loai_goi === 'doc-lap' ? ' · Bản độc lập' : '';
+        const loaiGoi = goi.loai_goi === 'doc-lap' ? ' · Bản độc lập' : goi.loai_goi === 'thu-nghiem' ? ' · Bản thử nghiệm' : '';
         lienKet.href = duongDan.href;
         lienKet.textContent = `${tenHeDieuHanh[goi.he_dieu_hanh]} ${tenKienTruc[goi.kien_truc]}${loaiGoi} · ${goi.phien_ban}`;
         muc.append(lienKet);
