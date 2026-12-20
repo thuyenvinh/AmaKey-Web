@@ -67,6 +67,20 @@ jobs:
           rm -rf "$target_dir"
           mkdir -p "$target_dir"
           cp -a "$source_dir/." "$target_dir/"
+          python3 - "$target_dir/index.html" <<'PY'
+          from pathlib import Path
+          import sys
+
+          page = Path(sys.argv[1])
+          html = page.read_text()
+          marker = '<meta name="viewport" content="width=device-width, initial-scale=1">'
+          if '/assets/amakey-mark.svg' not in html:
+              links = '''<meta name="theme-color" content="#ffffff">\n        <link rel="icon" href="/assets/amakey-mark.svg" type="image/svg+xml">\n        <link rel="icon" href="/assets/amakey-touch-icon.png" type="image/png" sizes="180x180">\n        <link rel="apple-touch-icon" href="/assets/amakey-touch-icon.png" sizes="180x180">'''
+              if marker not in html:
+                  raise SystemExit('Web build is missing the expected viewport meta tag')
+              html = html.replace(marker, marker + '\n        ' + links, 1)
+              page.write_text(html)
+          PY
           test -d "$target_dir/assets"
           test -n "$(find "$target_dir/assets" -maxdepth 1 -type f)"
 

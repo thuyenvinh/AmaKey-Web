@@ -6,7 +6,8 @@ Trang giới thiệu, hướng dẫn, tải AmaKey và thông tin pháp lý tạ
 
 - `index.html`: trang chủ, giới thiệu ngôn ngữ, nền tảng và tải phiên bản.
 - `assets/site.css`: giao diện trang chủ đáp ứng desktop và mobile.
-- `assets/amakey-mark.svg`: favicon và dấu hiệu thương hiệu.
+- `assets/amakey-mark.svg`: biểu tượng AmaKey chính thức, dùng làm logo và favicon SVG.
+- `assets/amakey-touch-icon.png`: bản biểu tượng AmaKey cho Apple touch và favicon dự phòng.
 - `cap-nhat/desktop.json`: danh mục gói tải do trang chủ đọc. Chỉ thêm mục sau khi tệp có thể tải qua HTTPS.
 - `ung-dung/`: AmaKey Web được build từ `platforms/shared/desktop` trong repository AmaKey; đây là ứng dụng trình duyệt, không phải bàn phím hệ thống.
 - `ho-tro/`, `chinh-sach-quyen-rieng-tu/`, `dieu-khoan-su-dung/`: trang trợ giúp và pháp lý.
