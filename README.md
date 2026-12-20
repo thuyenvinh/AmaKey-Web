@@ -10,6 +10,7 @@ Trang giới thiệu, hướng dẫn, tải AmaKey và thông tin pháp lý tạ
 - `assets/amakey-touch-icon.png`: bản biểu tượng AmaKey cho Apple touch và favicon dự phòng.
 - `cap-nhat/desktop.json`: danh mục gói tải do trang chủ đọc. Chỉ thêm mục sau khi tệp có thể tải qua HTTPS.
 - `ung-dung/`: AmaKey Web được build từ `platforms/shared/desktop` trong repository AmaKey; đây là ứng dụng trình duyệt, không phải bàn phím hệ thống.
+- `go-tieng-viet/`, `go-tieng-ede/`, `ban-phim-gia-rai/`, `ban-phim-ba-na/`, `ban-phim-mnong/`, `ban-phim-mong/`, `ban-phim-co-ho/`: trang riêng cho từng ngôn ngữ/hồ sơ, kèm hướng dẫn, trạng thái nền tảng và giới hạn đã xác nhận. Hồ sơ thử nghiệm được ghi rõ; AmaKey Web hiện chỉ hỗ trợ gõ tiếng Việt.
 - `ho-tro/`, `chinh-sach-quyen-rieng-tu/`, `dieu-khoan-su-dung/`: trang trợ giúp và pháp lý.
 - `robots.txt`, `sitemap.xml`: chỉ dẫn crawler và sitemap cho các trang chính.
 - `PRODUCT.md`: phạm vi sản phẩm và các giới hạn đã xác nhận, dùng làm nguồn kiểm tra nội dung trang.
