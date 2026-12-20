@@ -32,7 +32,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9b8244; outline-offs
 .dau-trang { position: relative; z-index: 5; border-bottom: 1px solid #17171715; background: #fffffff2; }
 .thanh-dieu-huong { display: flex; min-height: 82px; align-items: center; gap: 40px; }
 .thuong-hieu { display: inline-flex; align-items: center; gap: 10px; color: var(--muc); font-size: 19px; font-weight: 800; letter-spacing: -.055em; text-decoration: none; }
-.dau-hieu { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px 11px 11px 4px; background: var(--kem-vang); color: var(--den-dam); font-size: 20px; font-weight: 800; }
+.dau-hieu { display: block; width: 40px; height: 40px; flex: 0 0 40px; object-fit: contain; }
 .lien-ket-dieu-huong { display: flex; align-items: center; gap: 32px; margin-inline: auto; }
 .lien-ket-dieu-huong a, .chan-trang-lien-ket a { color: var(--muc-phu); font-size: 13px; font-weight: 600; text-decoration: none; }
 .lien-ket-dieu-huong a:hover, .chan-trang-lien-ket a:hover, .dai-nen-tang-ben-trong>a:hover { color: var(--den); text-decoration: underline; }
@@ -141,7 +141,7 @@ h2 { margin: 0; color: var(--den-dam); font-size: clamp(38px, 5vw, 58px); font-w
 .chan-trang { background: #f7f5ef; }
 .chan-trang-chinh { display: grid; grid-template-columns: 1fr 1.2fr auto; align-items: start; gap: 50px; padding-block: 43px 34px; }
 .thuong-hieu-chan { font-size: 17px; }
-.thuong-hieu-chan .dau-hieu { width: 30px; height: 30px; font-size: 18px; }
+.thuong-hieu-chan .dau-hieu { width: 34px; height: 34px; flex-basis: 34px; }
 .chan-trang-chinh>div:first-child>p { margin: 11px 0 0; color: #5d5d5d; font-size: 12px; }
 .chan-trang-lien-ket { display: flex; flex-wrap: wrap; gap: 16px 24px; padding-top: 8px; }
 .email-chan { padding-top: 8px; color: var(--den); font-size: 12px; font-weight: 700; }
