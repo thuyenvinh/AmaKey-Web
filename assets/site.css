@@ -50,7 +50,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #9b8244; outline-offs
 .nhan-dau { display: flex; align-items: center; gap: 10px; font-family: 'Be Vietnam Pro', sans-serif; font-size: 12px; font-weight: 650; letter-spacing: .01em; text-transform: none; }
 .dau-cham { width: 8px; height: 8px; border-radius: 50%; background: #ad8b3d; box-shadow: 0 0 0 4px #ad8b3d20; }
 h1, h2, h3, p { margin-top: 0; }
-h1 { margin-block: 26px 22px; color: var(--den-dam); font-size: clamp(60px, 7.5vw, 94px); font-weight: 750; letter-spacing: -.075em; line-height: .99; }
+h1 { margin-block: 26px 22px; color: var(--den-dam); font-size: clamp(56px, 6.5vw, 82px); font-weight: 750; letter-spacing: -.075em; line-height: .99; }
 h1 em { color: var(--den); font-style: normal; }
 .mo-ta-chinh { max-width: 470px; margin-bottom: 0; color: #444444; font-size: 17px; line-height: 1.78; }
 .nhom-nut { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 30px; }
@@ -168,7 +168,7 @@ h2 { margin: 0; color: var(--den-dam); font-size: clamp(38px, 5vw, 58px); font-w
   .lien-ket-dieu-huong { display: none; }
   .thanh-dieu-huong>.nut { margin-left: auto; }
   .mo-dau { min-height: 0; grid-template-columns: 1fr; gap: 10px; padding-block: 50px 47px; }
-  h1 { margin-block: 23px 18px; font-size: clamp(57px, 16vw, 77px); }
+  h1 { margin-block: 23px 18px; font-size: clamp(48px, 13vw, 62px); }
   .mo-ta-chinh { max-width: 39ch; font-size: 14px; line-height: 1.75; }
   .nhom-nut { margin-top: 23px; }
   .nut { min-height: 48px; gap: 12px; padding-inline: 15px; font-size: 12px; }

@@ -13,7 +13,7 @@ Trang giới thiệu, hướng dẫn, tải AmaKey và thông tin pháp lý tạ
 - `robots.txt`, `sitemap.xml`: chỉ dẫn crawler và sitemap cho các trang chính.
 - `PRODUCT.md`: phạm vi sản phẩm và các giới hạn đã xác nhận, dùng làm nguồn kiểm tra nội dung trang.
 
-Trang chủ phân biệt hồ sơ đã triển khai với hồ sơ thử nghiệm. Tiếng Êđê có trong ứng dụng desktop/mobile; AmaKey Web hiện chưa hỗ trợ gõ Êđê. Các hồ sơ Ba Na, Gia Rai, Mnông, Mông và Cơ Ho vẫn cần hoàn thiện và thẩm định theo từng nền tảng.
+AmaKey do người Việt phát triển, đặt mục tiêu hỗ trợ người dùng của đủ 54 dân tộc Việt Nam. Trang chủ phân biệt hồ sơ đã triển khai với hồ sơ thử nghiệm. Tiếng Êđê có trong ứng dụng desktop/mobile; AmaKey Web hiện chưa hỗ trợ gõ Êđê. Các hồ sơ Ba Na, Gia Rai, Mnông, Mông và Cơ Ho vẫn cần hoàn thiện và thẩm định theo từng nền tảng.
 
 ## Build và phát hành AmaKey Web
 

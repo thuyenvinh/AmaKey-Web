@@ -16,7 +16,7 @@ Help people enter Vietnamese and minority-language text with AmaKey on the platf
 
 ## Positioning
 
-AmaKey is a multilingual Vietnamese keyboard project that extends familiar Telex and VNI workflows for Êđê and aims to expand support for other languages such as Ba Na across platforms. Cross-platform availability varies by language and must be described accurately per platform.
+AmaKey is a Vietnamese-developed keyboard project. Its long-term goal is to support users from all 54 ethnic groups in Vietnam by building suitable language and writing profiles with communities. Vietnamese and Êđê input are implemented; Ba Na and other language profiles remain experimental. Cross-platform availability varies by language and must be described accurately per platform.
 
 ## Operating Context
 
