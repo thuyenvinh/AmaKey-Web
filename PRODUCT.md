@@ -48,3 +48,7 @@ The static website is hosted on GitHub Pages at `amakey.ap.vn`. Visitors may arr
 - Explain the difference between the browser app and a system keyboard.
 - Give visitors a direct next step to try, download, or get setup help.
 - Represent minority-language writing accurately and keep community review visible as a requirement.
+
+## Visual Identity
+
+Use white and black as the main colors, with warm cream yellow for highlights. Keep this palette across the home, support, and legal pages.

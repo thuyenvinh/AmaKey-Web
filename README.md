@@ -34,3 +34,7 @@ Workflow `.github/workflows/phat-hanh-nen-tang.yml` build macOS, Windows, Linux 
 ## Nguyên tắc nội dung
 
 Giữ tên thương hiệu là **AmaKey**, dùng email `thuyenvinh@gmail.com`, ghi đúng trạng thái theo nền tảng và không khẳng định ngôn ngữ/kiểu gõ đã hoàn thiện nếu chưa có bằng chứng kiểm thử tương ứng.
+
+## Giao diện và nội dung
+
+Dùng màu trắng và đen làm nền chính, vàng kem làm điểm nhấn trên trang chủ, trang hỗ trợ và trang pháp lý. Nội dung cần nêu rõ tiếng Việt và Êđê, phân biệt AmaKey Web với bàn phím hệ thống, và ghi trạng thái thử nghiệm theo đúng phạm vi nền tảng.
